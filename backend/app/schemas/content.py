@@ -42,3 +42,19 @@ class ServiceUpdate(BaseModel):
 
 class SectionPatch(BaseModel):
     data: dict[str, Any]
+
+
+class NavigationModuleItem(BaseModel):
+    id: str
+    navLabel: str
+    visible: bool = True
+
+
+class MenuTypography(BaseModel):
+    fontFamily: str = "site"
+    fontSize: str = "md"
+
+
+class NavigationUpdate(BaseModel):
+    modules: list[NavigationModuleItem]
+    menuTypography: MenuTypography | None = None

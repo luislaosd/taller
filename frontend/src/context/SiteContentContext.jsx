@@ -6,7 +6,10 @@ import {
   syncServicesApi,
   updateContactApi,
   updateSectionApi,
+  updateNavigationApi,
 } from '../services/cmsApi'
+import { normalizeNavigationModules } from '../data/navigationModules'
+import { normalizeMenuTypography } from '../data/menuTypography'
 import { mergeSlugRedirectsOnChange } from '../utils/serviceSlugRedirects'
 
 const SiteContentContext = createContext(null)
@@ -29,6 +32,8 @@ export function SiteContentProvider({ children }) {
             contact: data.contact,
             services: data.services,
             serviceSlugRedirects: data.serviceSlugRedirects || {},
+            navigationModules: normalizeNavigationModules(data.navigationModules),
+            menuTypography: normalizeMenuTypography(data.menuTypography),
           })
           setLoadError(null)
         }
@@ -93,6 +98,27 @@ export function SiteContentProvider({ children }) {
     })
   }, [])
 
+  const updateNavigationModules = useCallback(async (modules, menuTypography) => {
+    const normalizedModules = normalizeNavigationModules(modules)
+    const normalizedTypography = normalizeMenuTypography(menuTypography)
+    let savedModules = normalizedModules
+    let savedTypography = normalizedTypography
+    if (useCmsApi) {
+      const data = await updateNavigationApi(normalizedModules, normalizedTypography)
+      savedModules = normalizeNavigationModules(data.modules)
+      savedTypography = normalizeMenuTypography(data.menuTypography)
+    }
+    setContent((prev) => {
+      const next = {
+        ...prev,
+        navigationModules: savedModules,
+        menuTypography: savedTypography,
+      }
+      if (!useCmsApi) persistContent(next)
+      return next
+    })
+  }, [])
+
   const resetToDefaults = useCallback(() => {
     const fresh = resetContentToDefaults()
     setContent(fresh)
@@ -114,6 +140,8 @@ export function SiteContentProvider({ children }) {
       contact: content.contact,
       services: content.services,
       serviceSlugRedirects: content.serviceSlugRedirects || {},
+      navigationModules: normalizeNavigationModules(content.navigationModules),
+      menuTypography: normalizeMenuTypography(content.menuTypography),
       activeServices,
       loading,
       loadError,
@@ -121,6 +149,7 @@ export function SiteContentProvider({ children }) {
       updateSections,
       updateContact,
       updateServices,
+      updateNavigationModules,
       saveAll,
       resetToDefaults,
     }),
@@ -132,6 +161,7 @@ export function SiteContentProvider({ children }) {
       updateSections,
       updateContact,
       updateServices,
+      updateNavigationModules,
       saveAll,
       resetToDefaults,
     ],

@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import { useSiteContent } from '../../context/SiteContentContext'
+import { getVisibleNavModules } from '../../data/navigationModules'
+import { menuNavInlineStyle } from '../../data/menuTypography'
 import SiteLogo from './SiteLogo'
 
 export default function Footer() {
-  const { contact } = useSiteContent()
+  const { contact, navigationModules, menuTypography } = useSiteContent()
+  const footerLinks = getVisibleNavModules(navigationModules)
+  const navTypeStyle = menuNavInlineStyle(menuTypography)
   const year = new Date().getFullYear()
 
   return (
@@ -22,11 +26,13 @@ export default function Footer() {
         <div>
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-brand-orange">Secciones</h2>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/" className="hover:text-brand-orange transition">Home</Link></li>
-            <li><Link to="/descripcion" className="hover:text-brand-orange transition">Descripción</Link></li>
-            <li><Link to="/quienes-somos" className="hover:text-brand-orange transition">Quiénes somos</Link></li>
-            <li><Link to="/servicios" className="hover:text-brand-orange transition">Servicios</Link></li>
-            <li><Link to="/contacto" className="hover:text-brand-orange transition">Contáctenos</Link></li>
+            {footerLinks.map((m) => (
+              <li key={m.id}>
+                <Link to={m.path} className="hover:text-brand-orange transition" style={navTypeStyle}>
+                  {m.navLabel}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

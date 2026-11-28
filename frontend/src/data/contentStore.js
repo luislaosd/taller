@@ -1,4 +1,6 @@
 import { contact as defaultContact, sections as defaultSections, services as defaultServices } from './mockContent'
+import { DEFAULT_NAVIGATION_MODULES, normalizeNavigationModules } from './navigationModules'
+import { DEFAULT_MENU_TYPOGRAPHY, normalizeMenuTypography } from './menuTypography'
 
 const STORAGE_KEY = 'dosh_cms_v1'
 
@@ -9,6 +11,8 @@ const defaultState = () => ({
   contact: clone(defaultContact),
   services: clone(defaultServices),
   serviceSlugRedirects: {},
+  navigationModules: DEFAULT_NAVIGATION_MODULES.map((m) => ({ ...m })),
+  menuTypography: { ...DEFAULT_MENU_TYPOGRAPHY },
 })
 
 export function loadPersistedContent() {
@@ -28,6 +32,8 @@ export function loadPersistedContent() {
         parsed.serviceSlugRedirects && typeof parsed.serviceSlugRedirects === 'object'
           ? parsed.serviceSlugRedirects
           : {},
+      navigationModules: normalizeNavigationModules(parsed.navigationModules),
+      menuTypography: normalizeMenuTypography(parsed.menuTypography),
     }
   } catch {
     return defaultState()

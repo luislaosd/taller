@@ -5,25 +5,27 @@ import { useSiteContent } from '../../context/SiteContentContext'
 import { buildWhatsappUrl } from '../../utils/whatsapp'
 import { ExternalButtonLink } from '../ui/Button'
 import SiteLogo from './SiteLogo'
+import { getVisibleNavModules } from '../../data/navigationModules'
+import { menuNavInlineStyle } from '../../data/menuTypography'
 
 const navLinkClass = ({ isActive }) =>
-  `text-sm font-semibold transition ${
+  `font-semibold transition ${
     isActive ? 'text-brand-orange' : 'text-white/90 hover:text-white'
   }`
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const { contact, activeServices } = useSiteContent()
+  const { contact, activeServices, navigationModules, menuTypography } = useSiteContent()
+  const navTypeStyle = menuNavInlineStyle(menuTypography)
   const whatsappUrl = buildWhatsappUrl(contact)
   const serviceCount = activeServices.length
 
-  const links = [
-    { to: '/', label: 'Home', end: true },
-    { to: '/descripcion', label: 'Descripción' },
-    { to: '/quienes-somos', label: 'Quiénes somos' },
-    { to: '/servicios', label: 'Servicios' },
-    { to: '/contacto', label: 'Contáctenos' },
-  ]
+  const links = getVisibleNavModules(navigationModules).map((m) => ({
+    to: m.path,
+    label: m.navLabel,
+    end: m.end,
+    id: m.id,
+  }))
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-brand-blue shadow-lg shadow-brand-blue/20">
@@ -34,7 +36,7 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Principal">
           {links.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
+            <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass} style={navTypeStyle}>
               {item.label}
             </NavLink>
           ))}
@@ -73,14 +75,15 @@ export default function Navbar() {
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `block rounded-lg px-3 py-2.5 text-base font-semibold ${
+                    `block rounded-lg px-3 py-2.5 font-semibold ${
                       isActive ? 'bg-white/10 text-brand-orange' : 'text-white'
                     }`
                   }
+                  style={navTypeStyle}
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
-                  {item.to === '/servicios' && serviceCount > 0 && (
+                  {item.id === 'servicios' && serviceCount > 0 && (
                     <span className="ml-2 text-xs text-white/60">({serviceCount})</span>
                   )}
                 </NavLink>

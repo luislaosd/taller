@@ -43,6 +43,17 @@ export async function updateContactApi(contact) {
   return request('/api/admin/contact', { method: 'PUT', body: JSON.stringify(contact) })
 }
 
+export async function updateNavigationApi(modules, menuTypography) {
+  const data = await request('/api/admin/navigation', {
+    method: 'PUT',
+    body: JSON.stringify({
+      modules: modules.map(({ id, navLabel, visible }) => ({ id, navLabel, visible })),
+      menuTypography,
+    }),
+  })
+  return data
+}
+
 export async function updateSectionApi(sectionKey, data) {
   return request(`/api/admin/sections/${sectionKey}`, {
     method: 'PUT',

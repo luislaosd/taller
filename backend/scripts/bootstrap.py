@@ -11,7 +11,13 @@ sys.path.insert(0, str(BACKEND_ROOT))
 from app.config import settings
 from app.database import SessionLocal, create_schema
 from app.models import AdminUser, Service, SiteContent
-from app.seed_data import DEFAULT_CONTACT, DEFAULT_SECTIONS, DEFAULT_SERVICES
+from app.seed_data import (
+    DEFAULT_CONTACT,
+    DEFAULT_MENU_TYPOGRAPHY,
+    DEFAULT_NAVIGATION_MODULES,
+    DEFAULT_SECTIONS,
+    DEFAULT_SERVICES,
+)
 from app.utils.security import hash_password
 
 
@@ -42,6 +48,14 @@ def seed() -> None:
         if not db.query(SiteContent).filter(SiteContent.key == "sections").first():
             db.add(SiteContent(key="sections", data=DEFAULT_SECTIONS))
             print("Secciones base insertadas")
+        if not db.query(SiteContent).filter(SiteContent.key == "navigation").first():
+            db.add(
+                SiteContent(
+                    key="navigation",
+                    data={"modules": DEFAULT_NAVIGATION_MODULES, "menuTypography": DEFAULT_MENU_TYPOGRAPHY},
+                )
+            )
+            print("Navegación base insertada")
 
         if db.query(Service).count() == 0:
             for item in DEFAULT_SERVICES:

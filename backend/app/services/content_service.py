@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.models import Service, SiteContent
 from app.services.service_slug import build_service_slug_redirects
 from app.seed_data import DEFAULT_CONTACT, DEFAULT_SECTIONS
+from app.services.navigation import get_menu_typography, get_navigation_modules
 from app.utils.storage import resolve_media_url
 
 
@@ -58,4 +59,6 @@ def get_site_content(db: Session, resolve_images: bool = True) -> dict:
         "sections": sections,
         "services": [service_to_dict(s, resolve_images=resolve_images) for s in services],
         "serviceSlugRedirects": build_service_slug_redirects(db),
+        "navigationModules": get_navigation_modules(db),
+        "menuTypography": get_menu_typography(db),
     }

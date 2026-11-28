@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FileText, Wrench, MapPin, RotateCcw } from 'lucide-react'
+import { FileText, Wrench, MapPin, PanelTop, RotateCcw } from 'lucide-react'
 import { useSiteContent } from '../../context/SiteContentContext'
 
 const cards = [
@@ -8,6 +8,12 @@ const cards = [
   { to: '/admin/secciones/quienes-somos', icon: FileText, title: 'Quiénes somos', desc: 'Historia y valores' },
   { to: '/admin/secciones/contacto', icon: MapPin, title: 'Contáctenos', desc: 'Teléfono, WhatsApp, mapa embed' },
   { to: '/admin/servicios', icon: Wrench, title: 'Servicios', desc: 'Crear, editar, orden y activar/desactivar' },
+  {
+    to: '/admin/modulos',
+    icon: PanelTop,
+    title: 'Menú / módulos',
+    desc: 'Títulos del menú y ocultar secciones en la web',
+  },
 ]
 
 export default function AdminDashboardPage() {

@@ -4,7 +4,13 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import AdminUser, Service, ServiceSlugAlias, SiteContent
 from app.services.service_slug import apply_service_slug_change, ensure_slug_available_for_create
-from app.schemas.content import ContactUpdate, SectionPatch, ServiceCreate, ServiceUpdate
+from app.schemas.content import ContactUpdate, NavigationUpdate, SectionPatch, ServiceCreate, ServiceUpdate
+from app.services.navigation import (
+    get_menu_typography,
+    get_navigation_modules,
+    normalize_menu_typography,
+    normalize_navigation_modules,
+)
 from app.services.content_service import get_site_content, service_to_dict
 from app.utils.deps import get_current_admin
 from app.utils.storage import upload_image
@@ -15,6 +21,29 @@ router = APIRouter(prefix="/api/admin", tags=["admin"])
 @router.get("/content")
 def read_admin_content(db: Session = Depends(get_db), _admin: AdminUser = Depends(get_current_admin)):
     return get_site_content(db, resolve_images=False)
+
+
+@router.put("/navigation")
+def update_navigation(
+    body: NavigationUpdate,
+    db: Session = Depends(get_db),
+    _admin: AdminUser = Depends(get_current_admin),
+):
+    normalized = normalize_navigation_modules([m.model_dump() for m in body.modules])
+    if not any(m["visible"] for m in normalized):
+        raise HTTPException(status_code=400, detail="Debe quedar al menos un módulo visible")
+    typography = normalize_menu_typography(
+        body.menuTypography.model_dump() if body.menuTypography else None
+    )
+    row = db.query(SiteContent).filter(SiteContent.key == "navigation").first()
+    payload = {"modules": normalized, "menuTypography": typography}
+    if not row:
+        row = SiteContent(key="navigation", data=payload)
+        db.add(row)
+    else:
+        row.data = payload
+    db.commit()
+    return {"modules": normalized, "menuTypography": typography}
 
 
 @router.put("/contact")

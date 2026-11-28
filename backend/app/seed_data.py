@@ -67,6 +67,19 @@ DEFAULT_SECTIONS = {
     },
 }
 
+DEFAULT_MENU_TYPOGRAPHY = {
+    "fontFamily": "site",
+    "fontSize": "md",
+}
+
+DEFAULT_NAVIGATION_MODULES = [
+    {"id": "home", "path": "/", "end": True, "navLabel": "Home", "visible": True},
+    {"id": "descripcion", "path": "/descripcion", "end": False, "navLabel": "Descripción", "visible": True},
+    {"id": "quienes-somos", "path": "/quienes-somos", "end": False, "navLabel": "Quiénes somos", "visible": True},
+    {"id": "servicios", "path": "/servicios", "end": False, "navLabel": "Servicios", "visible": True},
+    {"id": "contacto", "path": "/contacto", "end": False, "navLabel": "Contáctenos", "visible": True},
+]
+
 DEFAULT_SERVICES = [
     {
         "slug": "mantenimiento-preventivo",

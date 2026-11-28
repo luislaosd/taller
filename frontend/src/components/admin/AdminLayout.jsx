@@ -6,6 +6,7 @@ import {
   Users,
   Wrench,
   MapPin,
+  PanelTop,
   LogOut,
   ExternalLink,
 } from 'lucide-react'
@@ -45,6 +46,9 @@ export default function AdminLayout() {
           </NavLink>
           <NavLink to="/admin/servicios" className={navClass}>
             <Wrench size={18} /> Servicios
+          </NavLink>
+          <NavLink to="/admin/modulos" className={navClass}>
+            <PanelTop size={18} /> Menú / módulos
           </NavLink>
         </nav>
         <div className="mt-auto hidden border-t border-white/10 p-3 md:block">
