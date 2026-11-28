@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { activeServices } from '../../data/mockContent'
+import { useSiteContent } from '../../context/SiteContentContext'
+import { buildWhatsappUrl } from '../../utils/whatsapp'
+import { ExternalButtonLink } from '../ui/Button'
 import SiteLogo from './SiteLogo'
 
 const navLinkClass = ({ isActive }) =>
@@ -11,7 +13,9 @@ const navLinkClass = ({ isActive }) =>
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const serviceCount = activeServices().length
+  const { contact, activeServices } = useSiteContent()
+  const whatsappUrl = buildWhatsappUrl(contact)
+  const serviceCount = activeServices.length
 
   const links = [
     { to: '/', label: 'Home', end: true },
@@ -37,12 +41,13 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <Link
-            to="/contacto"
-            className="rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white hover:bg-brand-orange-soft transition"
+          <ExternalButtonLink
+            href={whatsappUrl}
+            variant="primary"
+            className="rounded-lg px-4 py-2 text-sm font-bold"
           >
-            Contacto
-          </Link>
+            WhatsApp
+          </ExternalButtonLink>
         </div>
 
         <button
@@ -81,6 +86,16 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li className="mt-3 border-t border-white/10 pt-3">
+              <ExternalButtonLink
+                href={whatsappUrl}
+                variant="primary"
+                className="w-full justify-center py-2.5 text-base font-bold"
+                onClick={() => setOpen(false)}
+              >
+                WhatsApp
+              </ExternalButtonLink>
+            </li>
           </ul>
         </nav>
       )}
