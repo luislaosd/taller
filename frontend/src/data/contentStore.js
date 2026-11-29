@@ -1,4 +1,17 @@
 import { contact as defaultContact, sections as defaultSections, services as defaultServices } from './mockContent'
+
+export function mergeSectionsWithDefaults(sections) {
+  const base = defaultSections
+  const src = sections || {}
+  return {
+    ...base,
+    ...src,
+    home: { ...base.home, ...src.home },
+    descripcion: { ...base.descripcion, ...src.descripcion },
+    quienesSomos: { ...base.quienesSomos, ...src.quienesSomos },
+    servicios: { ...base.servicios, ...src.servicios },
+  }
+}
 import { DEFAULT_NAVIGATION_MODULES, normalizeNavigationModules } from './navigationModules'
 import { DEFAULT_MENU_TYPOGRAPHY, normalizeMenuTypography } from './menuTypography'
 
@@ -15,18 +28,31 @@ const defaultState = () => ({
   menuTypography: { ...DEFAULT_MENU_TYPOGRAPHY },
 })
 
+function sectionsWithoutHeroImages(sections) {
+  const merged = mergeSectionsWithDefaults(sections)
+  return Object.fromEntries(
+    Object.entries(merged).map(([key, val]) => [key, { ...val, heroImage: null }]),
+  )
+}
+
+/** Estado inicial en producción (API): evita mostrar héroes viejos de localStorage antes del fetch. */
+export function createApiBootstrapContent() {
+  const state = defaultState()
+  return {
+    ...state,
+    sections: sectionsWithoutHeroImages({}),
+    contact: { ...state.contact, heroImage: null },
+  }
+}
+
 export function loadPersistedContent() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaultState()
     const parsed = JSON.parse(raw)
     return {
-      sections: {
-        ...defaultState().sections,
-        ...parsed.sections,
-        home: { ...defaultState().sections.home, ...(parsed.sections?.home || {}) },
-      },
-      contact: { ...defaultState().contact, ...parsed.contact },
+      sections: mergeSectionsWithDefaults(parsed.sections),
+      contact: { ...defaultState().contact, ...(parsed.contact || {}) },
       services: Array.isArray(parsed.services) ? parsed.services : defaultState().services,
       serviceSlugRedirects:
         parsed.serviceSlugRedirects && typeof parsed.serviceSlugRedirects === 'object'

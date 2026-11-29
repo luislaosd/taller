@@ -7,11 +7,19 @@ from app.services.navigation import get_menu_typography, get_navigation_modules
 from app.utils.storage import resolve_media_url
 
 
+def _resolve_hero_image(section: dict) -> dict:
+    s = dict(section)
+    if s.get("heroImage"):
+        s["heroImage"] = resolve_media_url(s["heroImage"])
+    return s
+
+
 def _resolve_section_images(sections: dict) -> dict:
     out = dict(sections)
+    for key in ("home", "descripcion", "quienesSomos", "servicios"):
+        if out.get(key):
+            out[key] = _resolve_hero_image(dict(out[key]))
     home = dict(out.get("home") or {})
-    if home.get("heroImage"):
-        home["heroImage"] = resolve_media_url(home["heroImage"])
     if home.get("logo"):
         home["logo"] = resolve_media_url(home["logo"])
     out["home"] = home
@@ -45,7 +53,9 @@ def service_to_dict(row: Service, resolve_images: bool = True) -> dict:
 def get_site_content(db: Session, resolve_images: bool = True) -> dict:
     contact_row = db.query(SiteContent).filter(SiteContent.key == "contact").first()
     sections_row = db.query(SiteContent).filter(SiteContent.key == "sections").first()
-    contact = contact_row.data if contact_row else DEFAULT_CONTACT
+    contact = dict(contact_row.data if contact_row else DEFAULT_CONTACT)
+    if contact.get("heroImage"):
+        contact["heroImage"] = resolve_media_url(contact["heroImage"])
     sections = sections_row.data if sections_row else DEFAULT_SECTIONS
     if resolve_images:
         sections = _resolve_section_images(sections)

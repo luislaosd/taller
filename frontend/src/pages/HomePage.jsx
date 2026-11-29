@@ -1,6 +1,7 @@
 import { Gauge, MessageSquare, Wrench, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ButtonLink, ExternalButtonLink } from '../components/ui/Button'
+import { useCmsApi } from '../config/apiConfig'
 import { useSiteContent } from '../context/SiteContentContext'
 import { buildWhatsappUrl } from '../utils/whatsapp'
 
@@ -11,19 +12,22 @@ const iconMap = {
 }
 
 export default function HomePage() {
-  const { sections, activeServices, contact } = useSiteContent()
+  const { sections, activeServices, contact, loading } = useSiteContent()
   const { home } = sections
+  const showHeroImage = Boolean(home.heroImage && (!useCmsApi || !loading))
   const featured = activeServices.slice(0, 3)
   const wa = buildWhatsappUrl(contact)
 
   return (
     <>
       <section className="relative min-h-[520px] overflow-hidden bg-text-body text-white md:min-h-[600px]">
-        <img
-          src={home.heroImage}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
-        />
+        {showHeroImage ? (
+          <img
+            src={home.heroImage}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-50"
+          />
+        ) : null}
         <div className="absolute inset-0 bg-gradient-to-r from-brand-blue/95 via-brand-blue/80 to-brand-blue/40" />
         <div className="relative mx-auto flex max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 lg:min-h-[600px] lg:px-8">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-brand-orange">DOSH motor S.A.C.</p>

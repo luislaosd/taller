@@ -11,6 +11,10 @@ DEFAULT_CONTACT = {
     "whatsappMessage": f"{PLACEHOLDER} Hola DOSH motor, deseo información sobre sus servicios.",
     "directionsUrl": f"{PLACEHOLDER} https://maps.google.com/",
     "mapsEmbedSrc": None,
+    "heroImage": "/images/mock/taller.jpg",
+    "heroEyebrow": "Contáctenos",
+    "heroTitle": "Estamos para atenderte",
+    "heroSubtitle": "Teléfono, correo, horarios y ubicación del taller.",
 }
 
 DEFAULT_SECTIONS = {
@@ -54,6 +58,7 @@ DEFAULT_SECTIONS = {
             "seguimiento post-servicio.",
         ],
         "image": "/images/mock/taller.jpg",
+        "heroImage": "/images/mock/taller.jpg",
     },
     "quienesSomos": {
         "title": "Quiénes somos",
@@ -64,6 +69,13 @@ DEFAULT_SECTIONS = {
             {"title": "Mejora continua", "text": f"{PLACEHOLDER} Capacitación constante del personal técnico."},
         ],
         "teamImage": "/images/mock/equipo.jpg",
+        "heroImage": "/images/mock/equipo.jpg",
+    },
+    "servicios": {
+        "eyebrow": "Servicios activos",
+        "title": "Lo que hacemos por tu vehículo",
+        "subtitle": "Cada servicio tiene su página con detalle.",
+        "heroImage": "/images/mock/mantenimiento.jpg",
     },
 }
 

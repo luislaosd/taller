@@ -12,6 +12,10 @@ class ContactUpdate(BaseModel):
     whatsappMessage: str | None = None
     directionsUrl: str | None = None
     mapsEmbedSrc: str | None = None
+    heroImage: str | None = None
+    heroEyebrow: str | None = None
+    heroTitle: str | None = None
+    heroSubtitle: str | None = None
 
 
 class ServiceBase(BaseModel):

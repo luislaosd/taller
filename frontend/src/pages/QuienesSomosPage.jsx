@@ -7,7 +7,13 @@ export default function QuienesSomosPage() {
 
   return (
     <>
-      <PageHero eyebrow="Equipo" title={quienesSomos.title} subtitle={quienesSomos.lead} compact />
+      <PageHero
+        eyebrow="Equipo"
+        title={quienesSomos.title}
+        subtitle={quienesSomos.lead}
+        heroImage={quienesSomos.heroImage}
+        compact
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-brand-neutral/50">

@@ -4,11 +4,13 @@ import { Save } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { useSiteContent } from '../../context/SiteContentContext'
 import { mapsEmbedInputHint, normalizeMapsEmbedSrc } from '../../utils/mapsEmbed'
+import HeroImageField from '../../components/admin/HeroImageField'
 
 const KEY_MAP = {
   home: 'home',
   descripcion: 'descripcion',
   'quienes-somos': 'quienesSomos',
+  servicios: 'servicios',
   contacto: null,
 }
 
@@ -62,7 +64,9 @@ export default function AdminSectionPage() {
       ? 'Contáctenos'
       : key === 'quienes-somos'
         ? 'Quiénes somos'
-        : key.charAt(0).toUpperCase() + key.slice(1)
+        : key === 'servicios'
+          ? 'Página Servicios'
+          : key.charAt(0).toUpperCase() + key.slice(1)
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -84,9 +88,12 @@ export default function AdminSectionPage() {
             >
               <input className={inputClass} value={form.logo || ''} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
             </Field>
-            <Field label="Imagen hero (URL o ruta)" hint="Ej: /images/mock/hero.jpg">
-              <input className={inputClass} value={form.heroImage || ''} onChange={(e) => setForm({ ...form, heroImage: e.target.value })} />
-            </Field>
+            <HeroImageField
+              label="Imagen hero"
+              hint="Fondo de la portada Home. URL, ruta /public o subir (con API)."
+              value={form.heroImage || ''}
+              onChange={(heroImage) => setForm({ ...form, heroImage })}
+            />
             <Field label="Texto botón WhatsApp">
               <input className={inputClass} value={form.ctaLabel || ''} onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })} />
             </Field>
@@ -101,6 +108,12 @@ export default function AdminSectionPage() {
             <Field label="Introducción">
               <textarea className={inputClass} rows={2} value={form.lead || ''} onChange={(e) => setForm({ ...form, lead: e.target.value })} />
             </Field>
+            <HeroImageField
+              label="Imagen hero"
+              hint="Cabecera azul de la página Descripción."
+              value={form.heroImage || ''}
+              onChange={(heroImage) => setForm({ ...form, heroImage })}
+            />
             <Field label="Párrafos (uno por línea)">
               <textarea
                 className={inputClass}
@@ -109,7 +122,7 @@ export default function AdminSectionPage() {
                 onChange={(e) => setForm({ ...form, body: e.target.value.split('\n').filter(Boolean) })}
               />
             </Field>
-            <Field label="Imagen">
+            <Field label="Imagen del contenido (cuerpo)" hint="Distinta de la imagen hero.">
               <input className={inputClass} value={form.image || ''} onChange={(e) => setForm({ ...form, image: e.target.value })} />
             </Field>
           </>
@@ -123,7 +136,13 @@ export default function AdminSectionPage() {
             <Field label="Introducción">
               <textarea className={inputClass} rows={2} value={form.lead || ''} onChange={(e) => setForm({ ...form, lead: e.target.value })} />
             </Field>
-            <Field label="Imagen equipo">
+            <HeroImageField
+              label="Imagen hero"
+              hint="Cabecera de la página Quiénes somos."
+              value={form.heroImage || ''}
+              onChange={(heroImage) => setForm({ ...form, heroImage })}
+            />
+            <Field label="Imagen equipo (contenido)" hint="Foto dentro de la página, distinta del hero.">
               <input className={inputClass} value={form.teamImage || ''} onChange={(e) => setForm({ ...form, teamImage: e.target.value })} />
             </Field>
             {(form.values || []).map((v, i) => (
@@ -155,8 +174,43 @@ export default function AdminSectionPage() {
           </>
         )}
 
+        {key === 'servicios' && (
+          <>
+            <Field label="Etiqueta superior (eyebrow)">
+              <input className={inputClass} value={form.eyebrow || ''} onChange={(e) => setForm({ ...form, eyebrow: e.target.value })} />
+            </Field>
+            <Field label="Título de la página">
+              <input className={inputClass} value={form.title || ''} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+            </Field>
+            <Field label="Subtítulo">
+              <textarea className={inputClass} rows={2} value={form.subtitle || ''} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
+            </Field>
+            <HeroImageField
+              label="Imagen hero"
+              hint="Cabecera del listado de servicios."
+              value={form.heroImage || ''}
+              onChange={(heroImage) => setForm({ ...form, heroImage })}
+            />
+          </>
+        )}
+
         {key === 'contacto' && (
           <>
+            <HeroImageField
+              label="Imagen hero"
+              hint="Cabecera de la página Contáctenos."
+              value={form.heroImage || ''}
+              onChange={(heroImage) => setForm({ ...form, heroImage })}
+            />
+            <Field label="Etiqueta superior (eyebrow)">
+              <input className={inputClass} value={form.heroEyebrow || ''} onChange={(e) => setForm({ ...form, heroEyebrow: e.target.value })} />
+            </Field>
+            <Field label="Título de la página">
+              <input className={inputClass} value={form.heroTitle || ''} onChange={(e) => setForm({ ...form, heroTitle: e.target.value })} />
+            </Field>
+            <Field label="Subtítulo de cabecera">
+              <textarea className={inputClass} rows={2} value={form.heroSubtitle || ''} onChange={(e) => setForm({ ...form, heroSubtitle: e.target.value })} />
+            </Field>
             <Field label="Teléfono">
               <input className={inputClass} value={form.phone || ''} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             </Field>

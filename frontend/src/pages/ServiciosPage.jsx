@@ -3,14 +3,16 @@ import PageHero from '../components/ui/PageHero'
 import { useSiteContent } from '../context/SiteContentContext'
 
 export default function ServiciosPage() {
-  const { activeServices: list } = useSiteContent()
+  const { activeServices: list, sections } = useSiteContent()
+  const page = sections.servicios || {}
 
   return (
     <>
       <PageHero
-        eyebrow="Servicios activos"
-        title="Lo que hacemos por tu vehículo"
-        subtitle="Cada servicio tiene su página con detalle. Los inactivos no se muestran en esta maqueta."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        subtitle={page.subtitle}
+        heroImage={page.heroImage}
         compact
       />
       <section className="py-16 md:py-20">

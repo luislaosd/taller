@@ -7,7 +7,13 @@ export default function DescripcionPage() {
 
   return (
     <>
-      <PageHero eyebrow="Institucional" title={descripcion.title} subtitle={descripcion.lead} compact />
+      <PageHero
+        eyebrow="Institucional"
+        title={descripcion.title}
+        subtitle={descripcion.lead}
+        heroImage={descripcion.heroImage}
+        compact
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="space-y-4 text-text-body/85 leading-relaxed">

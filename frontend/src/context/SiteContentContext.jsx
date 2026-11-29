@@ -1,5 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { loadPersistedContent, persistContent, resetContentToDefaults } from '../data/contentStore'
+import {
+  createApiBootstrapContent,
+  loadPersistedContent,
+  mergeSectionsWithDefaults,
+  persistContent,
+  resetContentToDefaults,
+} from '../data/contentStore'
 import { useCmsApi } from '../config/apiConfig'
 import {
   fetchPublicContent,
@@ -10,12 +16,15 @@ import {
 } from '../services/cmsApi'
 import { normalizeNavigationModules } from '../data/navigationModules'
 import { normalizeMenuTypography } from '../data/menuTypography'
+import { contact as defaultContact } from '../data/mockContent'
 import { mergeSlugRedirectsOnChange } from '../utils/serviceSlugRedirects'
 
 const SiteContentContext = createContext(null)
 
 export function SiteContentProvider({ children }) {
-  const [content, setContent] = useState(() => loadPersistedContent())
+  const [content, setContent] = useState(() =>
+    useCmsApi ? createApiBootstrapContent() : loadPersistedContent(),
+  )
   const [loading, setLoading] = useState(useCmsApi)
   const [loadError, setLoadError] = useState(null)
 
@@ -28,8 +37,8 @@ export function SiteContentProvider({ children }) {
         const data = await fetchPublicContent()
         if (!cancelled) {
           setContent({
-            sections: data.sections,
-            contact: data.contact,
+            sections: mergeSectionsWithDefaults(data.sections),
+            contact: { ...defaultContact, ...data.contact },
             services: data.services,
             serviceSlugRedirects: data.serviceSlugRedirects || {},
             navigationModules: normalizeNavigationModules(data.navigationModules),

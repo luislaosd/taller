@@ -44,8 +44,11 @@ export default function AdminLayout() {
           <NavLink to="/admin/secciones/contacto" className={navClass}>
             <MapPin size={18} /> Contáctenos
           </NavLink>
+          <NavLink to="/admin/secciones/servicios" className={navClass}>
+            <Wrench size={18} /> Página Servicios
+          </NavLink>
           <NavLink to="/admin/servicios" className={navClass}>
-            <Wrench size={18} /> Servicios
+            <Wrench size={18} /> Servicios (ítems)
           </NavLink>
           <NavLink to="/admin/modulos" className={navClass}>
             <PanelTop size={18} /> Menú / módulos

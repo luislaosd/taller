@@ -43,9 +43,10 @@ export default function ContactoPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contáctenos"
-        title="Estamos para atenderte"
-        subtitle="Teléfono, correo, horarios y ubicación del taller."
+        eyebrow={contact.heroEyebrow || 'Contáctenos'}
+        title={contact.heroTitle || 'Estamos para atenderte'}
+        subtitle={contact.heroSubtitle}
+        heroImage={contact.heroImage}
         compact
       >
         <ExternalButtonLink href={wa} variant="primary">

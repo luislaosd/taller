@@ -71,7 +71,7 @@ def update_section(
     db: Session = Depends(get_db),
     _admin: AdminUser = Depends(get_current_admin),
 ):
-    allowed = {"home", "descripcion", "quienesSomos"}
+    allowed = {"home", "descripcion", "quienesSomos", "servicios"}
     if section_key not in allowed:
         raise HTTPException(status_code=400, detail="Sección no válida")
     row = db.query(SiteContent).filter(SiteContent.key == "sections").first()

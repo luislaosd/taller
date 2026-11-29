@@ -43,6 +43,22 @@ export async function updateContactApi(contact) {
   return request('/api/admin/contact', { method: 'PUT', body: JSON.stringify(contact) })
 }
 
+export async function uploadAdminImage(file) {
+  const token = sessionStorage.getItem('dosh_admin_token')
+  const form = new FormData()
+  form.append('file', file)
+  const res = await fetch(`${API_URL}/api/admin/upload-image`, {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: form,
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}))
+    throw new Error(err.detail || `HTTP ${res.status}`)
+  }
+  return res.json()
+}
+
 export async function updateNavigationApi(modules, menuTypography) {
   const data = await request('/api/admin/navigation', {
     method: 'PUT',

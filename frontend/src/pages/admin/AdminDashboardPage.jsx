@@ -7,7 +7,8 @@ const cards = [
   { to: '/admin/secciones/descripcion', icon: FileText, title: 'Descripción', desc: 'Presentación del taller' },
   { to: '/admin/secciones/quienes-somos', icon: FileText, title: 'Quiénes somos', desc: 'Historia y valores' },
   { to: '/admin/secciones/contacto', icon: MapPin, title: 'Contáctenos', desc: 'Teléfono, WhatsApp, mapa embed' },
-  { to: '/admin/servicios', icon: Wrench, title: 'Servicios', desc: 'Crear, editar, orden y activar/desactivar' },
+  { to: '/admin/secciones/servicios', icon: Wrench, title: 'Página Servicios', desc: 'Cabecera e imagen hero del listado' },
+  { to: '/admin/servicios', icon: Wrench, title: 'Servicios (ítems)', desc: 'Crear, editar, orden y activar/desactivar' },
   {
     to: '/admin/modulos',
     icon: PanelTop,
