@@ -1,4 +1,5 @@
 import { contact as defaultContact, sections as defaultSections, services as defaultServices } from './mockContent'
+import { normalizeServiceCategories } from './serviceCategories'
 
 export function mergeSectionsWithDefaults(sections) {
   const base = defaultSections
@@ -10,6 +11,7 @@ export function mergeSectionsWithDefaults(sections) {
     descripcion: { ...base.descripcion, ...src.descripcion },
     quienesSomos: { ...base.quienesSomos, ...src.quienesSomos },
     servicios: { ...base.servicios, ...src.servicios },
+    serviceCategories: normalizeServiceCategories(src.serviceCategories ?? base.serviceCategories),
   }
 }
 import { DEFAULT_NAVIGATION_MODULES, normalizeNavigationModules } from './navigationModules'
@@ -30,9 +32,17 @@ const defaultState = () => ({
 
 function sectionsWithoutHeroImages(sections) {
   const merged = mergeSectionsWithDefaults(sections)
-  return Object.fromEntries(
-    Object.entries(merged).map(([key, val]) => [key, { ...val, heroImage: null }]),
-  )
+  const out = {}
+  for (const [key, val] of Object.entries(merged)) {
+    if (key === 'serviceCategories' && Array.isArray(val)) {
+      out[key] = val.map((c) => ({ ...c, heroImage: null }))
+    } else if (val && typeof val === 'object' && !Array.isArray(val)) {
+      out[key] = { ...val, heroImage: null }
+    } else {
+      out[key] = val
+    }
+  }
+  return out
 }
 
 /** Estado inicial en producción (API): evita mostrar héroes viejos de localStorage antes del fetch. */
@@ -42,6 +52,8 @@ export function createApiBootstrapContent() {
     ...state,
     sections: sectionsWithoutHeroImages({}),
     contact: { ...state.contact, heroImage: null },
+    /** Evita mostrar la maqueta (6 ítems) si la API falla o está cargando. */
+    services: [],
   }
 }
 

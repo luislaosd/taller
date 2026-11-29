@@ -5,10 +5,11 @@ import { buildWhatsappUrl } from '../utils/whatsapp'
 import { ExternalButtonLink } from '../components/ui/Button'
 import NotFoundPage from './NotFoundPage'
 import { getServiceSlugRedirectTarget } from '../utils/serviceSlugRedirects'
+import { categorySlugForService, getCategoryBySlug } from '../data/serviceCategories'
 
 export default function ServicioDetailPage() {
   const { slug } = useParams()
-  const { activeServices, contact, serviceSlugRedirects } = useSiteContent()
+  const { activeServices, contact, serviceSlugRedirects, sections } = useSiteContent()
   const service = activeServices.find((s) => s.slug === slug)
   const redirectSlug = !service ? getServiceSlugRedirectTarget(slug, serviceSlugRedirects) : null
 
@@ -20,15 +21,20 @@ export default function ServicioDetailPage() {
     return <NotFoundPage message="Este servicio no está disponible o fue desactivado." />
   }
 
+  const catSlug = categorySlugForService(sections.serviceCategories, service)
+  const category = getCategoryBySlug(sections.serviceCategories, catSlug)
+  const backTo = category ? `/servicios/${category.slug}` : '/servicios'
+  const backLabel = category ? `Volver a ${category.navLabel}` : 'Volver a servicios'
+
   return (
     <article>
       <div className="bg-brand-blue py-8 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link
-            to="/servicios"
+            to={backTo}
             className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-brand-orange transition"
           >
-            <ArrowLeft size={16} /> Volver a servicios
+            <ArrowLeft size={16} /> {backLabel}
           </Link>
           <h1 className="mt-4 text-3xl font-bold uppercase md:text-4xl">{service.title}</h1>
         </div>

@@ -7,6 +7,7 @@ import { ExternalButtonLink } from '../ui/Button'
 import SiteLogo from './SiteLogo'
 import { getVisibleNavModules } from '../../data/navigationModules'
 import { menuNavInlineStyle } from '../../data/menuTypography'
+import { ServicesNavDropdownDesktop, ServicesNavMobile } from './ServicesNavDropdown'
 
 const navLinkClass = ({ isActive }) =>
   `font-semibold transition ${
@@ -15,11 +16,9 @@ const navLinkClass = ({ isActive }) =>
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const { contact, activeServices, navigationModules, menuTypography } = useSiteContent()
+  const { contact, activeServices, navigationModules, menuTypography, sections } = useSiteContent()
   const navTypeStyle = menuNavInlineStyle(menuTypography)
   const whatsappUrl = buildWhatsappUrl(contact)
-  const serviceCount = activeServices.length
-
   const links = getVisibleNavModules(navigationModules).map((m) => ({
     to: m.path,
     label: m.navLabel,
@@ -35,11 +34,22 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Principal">
-          {links.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass} style={navTypeStyle}>
-              {item.label}
-            </NavLink>
-          ))}
+          {links.map((item) =>
+            item.id === 'servicios' ? (
+              <ServicesNavDropdownDesktop
+                key={item.to}
+                label={item.label}
+                categories={sections.serviceCategories}
+                activeServices={activeServices}
+                navTypeStyle={navTypeStyle}
+                navLinkClass={navLinkClass}
+              />
+            ) : (
+              <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass} style={navTypeStyle}>
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
         <div className="hidden lg:block">
@@ -69,26 +79,33 @@ export default function Navbar() {
           aria-label="Menú móvil"
         >
           <ul className="flex flex-col gap-1">
-            {links.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `block rounded-lg px-3 py-2.5 font-semibold ${
-                      isActive ? 'bg-white/10 text-brand-orange' : 'text-white'
-                    }`
-                  }
-                  style={navTypeStyle}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                  {item.id === 'servicios' && serviceCount > 0 && (
-                    <span className="ml-2 text-xs text-white/60">({serviceCount})</span>
-                  )}
-                </NavLink>
-              </li>
-            ))}
+            {links.map((item) =>
+              item.id === 'servicios' ? (
+                <ServicesNavMobile
+                  key={item.to}
+                  label={item.label}
+                  categories={sections.serviceCategories}
+                  navTypeStyle={navTypeStyle}
+                  onNavigate={() => setOpen(false)}
+                />
+              ) : (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      `block rounded-lg px-3 py-2.5 font-semibold ${
+                        isActive ? 'bg-white/10 text-brand-orange' : 'text-white'
+                      }`
+                    }
+                    style={navTypeStyle}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ),
+            )}
             <li className="mt-3 border-t border-white/10 pt-3">
               <ExternalButtonLink
                 href={whatsappUrl}

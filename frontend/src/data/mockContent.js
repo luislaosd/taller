@@ -76,11 +76,33 @@ export const sections = {
     heroImage: '/images/mock/equipo.jpg',
   },
   servicios: {
-    eyebrow: 'Servicios activos',
+    eyebrow: 'Servicios',
     title: 'Lo que hacemos por tu vehículo',
-    subtitle: 'Cada servicio tiene su página con detalle.',
+    subtitle: 'Elegí el área que necesitás: mecánica o planchado y pintura.',
     heroImage: '/images/mock/mantenimiento.jpg',
   },
+  serviceCategories: [
+    {
+      id: 'mecanica',
+      slug: 'mecanica',
+      navLabel: 'Mecánica',
+      eyebrow: 'Área mecánica',
+      title: 'Mecánica automotriz',
+      subtitle: `${PLACEHOLDER} Mantenimiento, frenos, diagnóstico y sistemas del vehículo.`,
+      heroImage: '/images/mock/mantenimiento.jpg',
+      sortOrder: 1,
+    },
+    {
+      id: 'planchado-pintura',
+      slug: 'planchado-pintura',
+      navLabel: 'Planchado y pintura',
+      eyebrow: 'Carrocería',
+      title: 'Planchado y pintura',
+      subtitle: `${PLACEHOLDER} Restauración estética, enderezado y acabado de pintura.`,
+      heroImage: '/images/mock/taller.jpg',
+      sortOrder: 2,
+    },
+  ],
 }
 
 export const services = [
@@ -93,6 +115,7 @@ export const services = [
     image: '/images/mock/mantenimiento.jpg',
     sortOrder: 1,
     isActive: true,
+    categorySlug: 'mecanica',
   },
   {
     id: 2,
@@ -103,6 +126,7 @@ export const services = [
     image: '/images/mock/frenos.jpg',
     sortOrder: 2,
     isActive: true,
+    categorySlug: 'mecanica',
   },
   {
     id: 3,
@@ -113,6 +137,7 @@ export const services = [
     image: '/images/mock/diagnostico.jpg',
     sortOrder: 3,
     isActive: true,
+    categorySlug: 'mecanica',
   },
   {
     id: 4,
@@ -123,6 +148,29 @@ export const services = [
     image: '/images/mock/aire.jpg',
     sortOrder: 4,
     isActive: true,
+    categorySlug: 'mecanica',
+  },
+  {
+    id: 5,
+    slug: 'enderezado-carroceria',
+    title: `${PLACEHOLDER} Enderezado de carrocería`,
+    excerpt: `${PLACEHOLDER} Reparación de abolladuras y alineación de paneles.`,
+    body: `${PLACEHOLDER} Recuperamos la forma original de piezas afectadas por golpes leves o moderados.`,
+    image: '/images/mock/taller.jpg',
+    sortOrder: 5,
+    isActive: true,
+    categorySlug: 'planchado-pintura',
+  },
+  {
+    id: 6,
+    slug: 'pintura-automotriz',
+    title: `${PLACEHOLDER} Pintura automotriz`,
+    excerpt: `${PLACEHOLDER} Igualación de color, barnizado y acabado en cabina.`,
+    body: `${PLACEHOLDER} Preparación de superficie, aplicación y control de calidad del acabado final.`,
+    image: '/images/mock/taller.jpg',
+    sortOrder: 6,
+    isActive: true,
+    categorySlug: 'planchado-pintura',
   },
 ]
 

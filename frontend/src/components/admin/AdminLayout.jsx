@@ -47,6 +47,9 @@ export default function AdminLayout() {
           <NavLink to="/admin/secciones/servicios" className={navClass}>
             <Wrench size={18} /> Página Servicios
           </NavLink>
+          <NavLink to="/admin/servicios/subsecciones" className={navClass}>
+            <Wrench size={18} /> Subsecciones
+          </NavLink>
           <NavLink to="/admin/servicios" className={navClass}>
             <Wrench size={18} /> Servicios (ítems)
           </NavLink>

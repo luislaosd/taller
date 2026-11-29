@@ -71,7 +71,7 @@ def update_section(
     db: Session = Depends(get_db),
     _admin: AdminUser = Depends(get_current_admin),
 ):
-    allowed = {"home", "descripcion", "quienesSomos", "servicios"}
+    allowed = {"home", "descripcion", "quienesSomos", "servicios", "serviceCategories"}
     if section_key not in allowed:
         raise HTTPException(status_code=400, detail="Sección no válida")
     row = db.query(SiteContent).filter(SiteContent.key == "sections").first()
@@ -99,6 +99,7 @@ def create_service(
         image=body.image,
         sort_order=body.sort_order,
         is_active=body.is_active,
+        category_slug=body.category_slug,
     )
     db.add(row)
     db.commit()
@@ -123,6 +124,7 @@ def update_service(
     field_map = {
         "sortOrder": "sort_order",
         "isActive": "is_active",
+        "categorySlug": "category_slug",
     }
     for key, value in payload.items():
         attr = field_map.get(key, key)

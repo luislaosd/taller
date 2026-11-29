@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom'
 import { Save, ArrowLeft } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { useSiteContent } from '../../context/SiteContentContext'
+import { normalizeServiceCategories } from '../../data/serviceCategories'
 
 const inputClass =
   'w-full rounded-lg border border-brand-neutral px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20'
@@ -25,13 +26,15 @@ const emptyService = () => ({
   image: '/images/mock/taller.jpg',
   sortOrder: 99,
   isActive: true,
+  categorySlug: 'mecanica',
 })
 
 export default function AdminServiceEditPage() {
   const { id } = useParams()
   const isNew = id === 'nuevo'
   const navigate = useNavigate()
-  const { services, updateServices } = useSiteContent()
+  const { services, updateServices, sections } = useSiteContent()
+  const categories = normalizeServiceCategories(sections.serviceCategories)
   const [form, setForm] = useState(emptyService)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -56,6 +59,11 @@ export default function AdminServiceEditPage() {
     const slug = (form.slug || slugify(form.title)).trim()
     if (!slug) {
       setSaveError('Indica un título o un slug para la URL del servicio.')
+      return
+    }
+    const reserved = categories.some((c) => c.slug === slug)
+    if (reserved) {
+      setSaveError('Ese slug coincide con una subsección. Elegí otro para el servicio.')
       return
     }
     const payload = { ...form, slug }
@@ -93,6 +101,20 @@ export default function AdminServiceEditPage() {
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value, slug: form.slug || slugify(e.target.value) })}
           />
+        </div>
+        <div>
+          <label className="block text-sm font-semibold text-brand-blue">Subsección</label>
+          <select
+            className={inputClass}
+            value={form.categorySlug || categories[0]?.slug || 'mecanica'}
+            onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
+          >
+            {categories.map((c) => (
+              <option key={c.id} value={c.slug}>
+                {c.navLabel}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label className="block text-sm font-semibold text-brand-blue">Slug (URL)</label>

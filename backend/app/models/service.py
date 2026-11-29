@@ -15,3 +15,4 @@ class Service(Base):
     image = Column(String(512), default="")
     sort_order = Column(Integer, default=0, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
+    category_slug = Column(String(64), default="mecanica", nullable=False)

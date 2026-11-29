@@ -93,6 +93,11 @@ export function SiteContentProvider({ children }) {
     let list = services
     let redirectsFromApi
     if (useCmsApi) {
+      if (!Array.isArray(services) || services.length === 0) {
+        throw new Error(
+          'No se pudo guardar: los servicios no están cargados desde el servidor. Recargá el panel.',
+        )
+      }
       list = await syncServicesApi(services)
       const refreshed = await fetchPublicContent()
       redirectsFromApi = refreshed.serviceSlugRedirects || {}

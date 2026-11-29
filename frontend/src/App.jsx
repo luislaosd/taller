@@ -4,7 +4,7 @@ import HomePage from './pages/HomePage'
 import DescripcionPage from './pages/DescripcionPage'
 import QuienesSomosPage from './pages/QuienesSomosPage'
 import ServiciosPage from './pages/ServiciosPage'
-import ServicioDetailPage from './pages/ServicioDetailPage'
+import ServiciosSlugPage from './pages/ServiciosSlugPage'
 import ContactoPage from './pages/ContactoPage'
 import NotFoundPage from './pages/NotFoundPage'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
@@ -18,6 +18,7 @@ import SiteBrandingHead from './components/layout/SiteBrandingHead'
 import MenuTypographyHead from './components/layout/MenuTypographyHead'
 import ModuleGate from './components/layout/ModuleGate'
 import AdminModulesPage from './pages/admin/AdminModulesPage'
+import AdminServiceCategoriesPage from './pages/admin/AdminServiceCategoriesPage'
 
 function App() {
   return (
@@ -55,7 +56,7 @@ function App() {
           path="servicios/:slug"
           element={
             <ModuleGate moduleId="servicios">
-              <ServicioDetailPage />
+              <ServiciosSlugPage />
             </ModuleGate>
           }
         />
@@ -74,6 +75,7 @@ function App() {
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboardPage />} />
           <Route path="secciones/:key" element={<AdminSectionPage />} />
+          <Route path="servicios/subsecciones" element={<AdminServiceCategoriesPage />} />
           <Route path="servicios" element={<AdminServicesPage />} />
           <Route path="servicios/:id" element={<AdminServiceEditPage />} />
           <Route path="modulos" element={<AdminModulesPage />} />

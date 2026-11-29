@@ -88,6 +88,7 @@ export async function createServiceApi(service) {
       image: service.image,
       sortOrder: service.sortOrder ?? 0,
       isActive: service.isActive !== false,
+      categorySlug: service.categorySlug || 'mecanica',
     }),
   })
 }
@@ -103,6 +104,7 @@ export async function updateServiceApi(id, service) {
       image: service.image,
       sortOrder: service.sortOrder,
       isActive: service.isActive,
+      categorySlug: service.categorySlug,
     }),
   })
 }

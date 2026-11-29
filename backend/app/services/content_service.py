@@ -19,6 +19,9 @@ def _resolve_section_images(sections: dict) -> dict:
     for key in ("home", "descripcion", "quienesSomos", "servicios"):
         if out.get(key):
             out[key] = _resolve_hero_image(dict(out[key]))
+    cats = out.get("serviceCategories")
+    if isinstance(cats, list):
+        out["serviceCategories"] = [_resolve_hero_image(dict(c)) for c in cats]
     home = dict(out.get("home") or {})
     if home.get("logo"):
         home["logo"] = resolve_media_url(home["logo"])
@@ -47,6 +50,7 @@ def service_to_dict(row: Service, resolve_images: bool = True) -> dict:
         "image": image,
         "sortOrder": row.sort_order,
         "isActive": row.is_active,
+        "categorySlug": row.category_slug or "mecanica",
     }
 
 

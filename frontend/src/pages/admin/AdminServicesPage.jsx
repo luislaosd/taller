@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Plus, Pencil, Eye, EyeOff, ArrowUp, ArrowDown } from 'lucide-react'
 import { useSiteContent } from '../../context/SiteContentContext'
+import { getCategoryBySlug, normalizeServiceCategories } from '../../data/serviceCategories'
 import { ButtonLink } from '../../components/ui/Button'
 
 export default function AdminServicesPage() {
-  const { services, updateServices } = useSiteContent()
+  const { services, updateServices, sections } = useSiteContent()
+  const categories = normalizeServiceCategories(sections.serviceCategories)
 
   const sorted = [...services].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
 
@@ -52,7 +54,10 @@ export default function AdminServicesPage() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-bold text-brand-blue truncate">{service.title}</p>
-              <p className="text-xs text-text-body/60">/{service.slug}</p>
+              <p className="text-xs text-text-body/60">
+                /{service.slug} ·{' '}
+                {getCategoryBySlug(categories, service.categorySlug)?.navLabel || 'Mecánica'}
+              </p>
               {!service.isActive && (
                 <span className="mt-1 inline-block rounded bg-slate-200 px-2 py-0.5 text-xs font-semibold">Inactivo</span>
               )}

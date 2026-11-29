@@ -26,6 +26,7 @@ class ServiceBase(BaseModel):
     excerpt: str = ""
     body: str = ""
     image: str = ""
+    category_slug: str = Field(default="mecanica", alias="categorySlug")
     sort_order: int = Field(default=0, alias="sortOrder")
     is_active: bool = Field(default=True, alias="isActive")
 
@@ -40,12 +41,13 @@ class ServiceUpdate(BaseModel):
     excerpt: str | None = None
     body: str | None = None
     image: str | None = None
+    categorySlug: str | None = None
     sortOrder: int | None = None
     isActive: bool | None = None
 
 
 class SectionPatch(BaseModel):
-    data: dict[str, Any]
+    data: Any
 
 
 class NavigationModuleItem(BaseModel):

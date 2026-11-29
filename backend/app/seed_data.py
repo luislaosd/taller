@@ -72,11 +72,35 @@ DEFAULT_SECTIONS = {
         "heroImage": "/images/mock/equipo.jpg",
     },
     "servicios": {
-        "eyebrow": "Servicios activos",
+        "eyebrow": "Servicios",
         "title": "Lo que hacemos por tu vehículo",
-        "subtitle": "Cada servicio tiene su página con detalle.",
+        "subtitle": "Elegí el área que necesitás: mecánica o planchado y pintura.",
         "heroImage": "/images/mock/mantenimiento.jpg",
     },
+    "serviceCategories": [
+        {
+            "id": "mecanica",
+            "slug": "mecanica",
+            "navLabel": "Mecánica",
+            "eyebrow": "Área mecánica",
+            "title": "Mecánica automotriz",
+            "subtitle": (
+                f"{PLACEHOLDER} Mantenimiento, frenos, diagnóstico y sistemas del vehículo."
+            ),
+            "heroImage": "/images/mock/mantenimiento.jpg",
+            "sortOrder": 1,
+        },
+        {
+            "id": "planchado-pintura",
+            "slug": "planchado-pintura",
+            "navLabel": "Planchado y pintura",
+            "eyebrow": "Carrocería",
+            "title": "Planchado y pintura",
+            "subtitle": f"{PLACEHOLDER} Restauración estética, enderezado y acabado de pintura.",
+            "heroImage": "/images/mock/taller.jpg",
+            "sortOrder": 2,
+        },
+    ],
 }
 
 DEFAULT_MENU_TYPOGRAPHY = {
@@ -104,6 +128,7 @@ DEFAULT_SERVICES = [
         "image": "/images/mock/mantenimiento.jpg",
         "sort_order": 1,
         "is_active": True,
+        "category_slug": "mecanica",
     },
     {
         "slug": "frenos-y-suspension",
@@ -116,6 +141,7 @@ DEFAULT_SERVICES = [
         "image": "/images/mock/frenos.jpg",
         "sort_order": 2,
         "is_active": True,
+        "category_slug": "mecanica",
     },
     {
         "slug": "diagnostico-electronico",
@@ -128,6 +154,7 @@ DEFAULT_SERVICES = [
         "image": "/images/mock/diagnostico.jpg",
         "sort_order": 3,
         "is_active": True,
+        "category_slug": "mecanica",
     },
     {
         "slug": "aire-acondicionado",
@@ -137,5 +164,28 @@ DEFAULT_SERVICES = [
         "image": "/images/mock/aire.jpg",
         "sort_order": 4,
         "is_active": True,
+        "category_slug": "mecanica",
+    },
+    {
+        "slug": "enderezado-carroceria",
+        "title": f"{PLACEHOLDER} Enderezado de carrocería",
+        "excerpt": f"{PLACEHOLDER} Reparación de abolladuras y alineación de paneles.",
+        "body": (
+            f"{PLACEHOLDER} Recuperamos la forma original de piezas afectadas por golpes leves o moderados."
+        ),
+        "image": "/images/mock/taller.jpg",
+        "sort_order": 5,
+        "is_active": True,
+        "category_slug": "planchado-pintura",
+    },
+    {
+        "slug": "pintura-automotriz",
+        "title": f"{PLACEHOLDER} Pintura automotriz",
+        "excerpt": f"{PLACEHOLDER} Igualación de color, barnizado y acabado en cabina.",
+        "body": f"{PLACEHOLDER} Preparación de superficie, aplicación y control de calidad del acabado final.",
+        "image": "/images/mock/taller.jpg",
+        "sort_order": 6,
+        "is_active": True,
+        "category_slug": "planchado-pintura",
     },
 ]

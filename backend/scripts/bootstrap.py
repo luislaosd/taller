@@ -68,6 +68,7 @@ def seed() -> None:
                         image=item["image"],
                         sort_order=item["sort_order"],
                         is_active=item["is_active"],
+                        category_slug=item.get("category_slug", "mecanica"),
                     )
                 )
             print(f"Servicios insertados: {len(DEFAULT_SERVICES)}")
