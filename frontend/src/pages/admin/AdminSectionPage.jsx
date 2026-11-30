@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button'
 import { useSiteContent } from '../../context/SiteContentContext'
 import { mapsEmbedInputHint, normalizeMapsEmbedSrc } from '../../utils/mapsEmbed'
 import HeroImageField from '../../components/admin/HeroImageField'
+import SiteLogoField from '../../components/admin/SiteLogoField'
 
 const KEY_MAP = {
   home: 'home',
@@ -47,16 +48,20 @@ export default function AdminSectionPage() {
     return <Navigate to="/admin" replace />
   }
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault()
-    if (key === 'contacto') {
-      const mapsEmbedSrc = normalizeMapsEmbedSrc(form.mapsEmbedSrc)
-      updateContact({ ...form, mapsEmbedSrc })
-    } else {
-      updateSections({ [sectionKey]: form })
+    try {
+      if (key === 'contacto') {
+        const mapsEmbedSrc = normalizeMapsEmbedSrc(form.mapsEmbedSrc)
+        await updateContact({ ...form, mapsEmbedSrc })
+      } else {
+        await updateSections({ [sectionKey]: form })
+      }
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2500)
+    } catch (err) {
+      alert(err.message || 'No se pudo guardar.')
     }
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2500)
   }
 
   const title =
@@ -82,12 +87,7 @@ export default function AdminSectionPage() {
             <Field label="Subtítulo">
               <textarea className={inputClass} rows={3} value={form.subtitle || ''} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
             </Field>
-            <Field
-              label="Logo del sitio"
-              hint="Navbar, pie de página, admin y favicon. Ej: /logo_home.png o URL tras subir imagen."
-            >
-              <input className={inputClass} value={form.logo || ''} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
-            </Field>
+            <SiteLogoField value={form.logo || ''} onChange={(logo) => setForm({ ...form, logo })} />
             <HeroImageField
               label="Imagen hero"
               hint="Fondo de la portada Home. URL, ruta /public o subir (con API)."

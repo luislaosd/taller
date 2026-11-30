@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { useSiteContent } from '../../context/SiteContentContext'
 import { getSiteLogoUrl } from '../../utils/siteLogo'
+import { resolveMediaUrl } from '../../utils/mediaUrl'
 
 /** Sincroniza favicon con el logo configurado en Home (admin). */
 export default function SiteBrandingHead() {
   const { sections } = useSiteContent()
-  const logoUrl = getSiteLogoUrl(sections?.home)
+  const raw = getSiteLogoUrl(sections?.home)
+  const logoUrl = resolveMediaUrl(raw) || raw
 
   useEffect(() => {
     let link = document.querySelector('link[rel="icon"]')

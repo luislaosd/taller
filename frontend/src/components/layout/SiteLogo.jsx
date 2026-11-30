@@ -1,5 +1,6 @@
 import { useSiteContent } from '../../context/SiteContentContext'
 import { getSiteLogoUrl } from '../../utils/siteLogo'
+import { resolveMediaUrl } from '../../utils/mediaUrl'
 
 const VARIANT_CLASS = {
   nav: 'h-12 w-auto max-w-[200px] object-contain object-left sm:h-14 sm:max-w-[220px] md:h-16 md:max-w-[240px]',
@@ -10,8 +11,9 @@ const VARIANT_CLASS = {
 
 export default function SiteLogo({ variant = 'nav', className = '', alt = 'DOSH motor S.A.C.' }) {
   const { sections } = useSiteContent()
-  const src = getSiteLogoUrl(sections?.home)
+  const raw = getSiteLogoUrl(sections?.home)
+  const src = resolveMediaUrl(raw) || raw
   const classes = [VARIANT_CLASS[variant] || VARIANT_CLASS.nav, className].filter(Boolean).join(' ')
 
-  return <img src={src} alt={alt} className={classes} loading="eager" decoding="async" />
+  return <img key={src} src={src} alt={alt} className={classes} loading="eager" decoding="async" />
 }

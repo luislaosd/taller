@@ -43,11 +43,12 @@ export async function updateContactApi(contact) {
   return request('/api/admin/contact', { method: 'PUT', body: JSON.stringify(contact) })
 }
 
-export async function uploadAdminImage(file) {
+export async function uploadAdminImage(file, folder = 'media') {
   const token = sessionStorage.getItem('dosh_admin_token')
   const form = new FormData()
   form.append('file', file)
-  const res = await fetch(`${API_URL}/api/admin/upload-image`, {
+  const folderParam = encodeURIComponent(folder)
+  const res = await fetch(`${API_URL}/api/admin/upload-image?folder=${folderParam}`, {
     method: 'POST',
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     body: form,

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Loader2, Upload } from 'lucide-react'
 import { useCmsApi } from '../../config/apiConfig'
 import { uploadAdminImage } from '../../services/cmsApi'
@@ -9,15 +9,21 @@ const inputClass =
 
 export default function HeroImageField({ label, hint, value, onChange }) {
   const [uploading, setUploading] = useState(false)
-  const previewSrc = resolveMediaUrl(value)
+  const [previewUrl, setPreviewUrl] = useState(null)
+  const previewSrc = previewUrl || resolveMediaUrl(value)
+
+  useEffect(() => {
+    setPreviewUrl(null)
+  }, [value])
 
   const handleFile = async (e) => {
     const file = e.target.files?.[0]
     if (!file || !useCmsApi) return
     try {
       setUploading(true)
-      const { path } = await uploadAdminImage(file)
+      const { path, url } = await uploadAdminImage(file)
       onChange(path)
+      setPreviewUrl(url || resolveMediaUrl(path))
     } catch (err) {
       alert(err.message || 'Error al subir la imagen.')
     } finally {

@@ -21,6 +21,18 @@ import { mergeSlugRedirectsOnChange } from '../utils/serviceSlugRedirects'
 
 const SiteContentContext = createContext(null)
 
+function contentFromPublicApi(prev, data) {
+  return {
+    ...prev,
+    sections: mergeSectionsWithDefaults(data.sections),
+    contact: { ...defaultContact, ...data.contact },
+    services: data.services,
+    serviceSlugRedirects: data.serviceSlugRedirects || {},
+    navigationModules: normalizeNavigationModules(data.navigationModules),
+    menuTypography: normalizeMenuTypography(data.menuTypography),
+  }
+}
+
 export function SiteContentProvider({ children }) {
   const [content, setContent] = useState(() =>
     useCmsApi ? createApiBootstrapContent() : loadPersistedContent(),
@@ -36,14 +48,7 @@ export function SiteContentProvider({ children }) {
         setLoading(true)
         const data = await fetchPublicContent()
         if (!cancelled) {
-          setContent({
-            sections: mergeSectionsWithDefaults(data.sections),
-            contact: { ...defaultContact, ...data.contact },
-            services: data.services,
-            serviceSlugRedirects: data.serviceSlugRedirects || {},
-            navigationModules: normalizeNavigationModules(data.navigationModules),
-            menuTypography: normalizeMenuTypography(data.menuTypography),
-          })
+          setContent((prev) => contentFromPublicApi(prev, data))
           setLoadError(null)
         }
       } catch (e) {
@@ -70,10 +75,13 @@ export function SiteContentProvider({ children }) {
       await Promise.all(
         Object.entries(patch).map(([key, data]) => updateSectionApi(key, data)),
       )
+      const refreshed = await fetchPublicContent()
+      setContent((prev) => contentFromPublicApi(prev, refreshed))
+      return
     }
     setContent((prev) => {
       const next = { ...prev, sections: { ...prev.sections, ...patch } }
-      if (!useCmsApi) persistContent(next)
+      persistContent(next)
       return next
     })
   }, [])

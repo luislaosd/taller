@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -13,7 +13,7 @@ from app.services.navigation import (
 )
 from app.services.content_service import get_site_content, service_to_dict
 from app.utils.deps import get_current_admin
-from app.utils.storage import upload_image
+from app.utils.storage import resolve_media_url, upload_image
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -153,8 +153,14 @@ def delete_service(
 @router.post("/upload-image")
 async def admin_upload_image(
     file: UploadFile = File(...),
+    folder: str = Query("media", pattern=r"^[a-z][a-z0-9_-]{0,31}$"),
     _admin: AdminUser = Depends(get_current_admin),
 ):
     content = await file.read()
-    path = upload_image(content, file.filename or "image.jpg", file.content_type or "image/jpeg")
-    return {"path": path, "url": path}
+    path = upload_image(
+        content,
+        file.filename or "image.jpg",
+        file.content_type or "image/jpeg",
+        folder=folder,
+    )
+    return {"path": path, "url": resolve_media_url(path) or path}
