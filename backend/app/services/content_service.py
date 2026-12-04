@@ -6,6 +6,14 @@ from app.seed_data import DEFAULT_CONTACT, DEFAULT_SECTIONS
 from app.services.navigation import get_menu_typography, get_navigation_modules
 from app.utils.storage import resolve_media_url
 
+LOGO_SIZE_IDS = frozenset({"sm", "md", "lg", "xl"})
+
+
+def _normalize_home_logo(home: dict) -> dict:
+    size = home.get("logoSize", "md")
+    home["logoSize"] = size if size in LOGO_SIZE_IDS else "md"
+    return home
+
 
 def _resolve_hero_image(section: dict) -> dict:
     s = dict(section)
@@ -22,7 +30,7 @@ def _resolve_section_images(sections: dict) -> dict:
     cats = out.get("serviceCategories")
     if isinstance(cats, list):
         out["serviceCategories"] = [_resolve_hero_image(dict(c)) for c in cats]
-    home = dict(out.get("home") or {})
+    home = _normalize_home_logo(dict(out.get("home") or {}))
     if home.get("logo"):
         home["logo"] = resolve_media_url(home["logo"])
     out["home"] = home

@@ -26,6 +26,7 @@ DEFAULT_SECTIONS = {
         ),
         "heroImage": "/images/mock/hero.jpg",
         "logo": "/logo_home.png",
+        "logoSize": "md",
         "highlights": [
             {
                 "title": "Diagnóstico preciso",

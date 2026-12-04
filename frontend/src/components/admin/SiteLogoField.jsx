@@ -3,19 +3,22 @@ import { Loader2, Upload } from 'lucide-react'
 import { useCmsApi } from '../../config/apiConfig'
 import { uploadAdminImage } from '../../services/cmsApi'
 import { resolveMediaUrl } from '../../utils/mediaUrl'
+import { LOGO_SIZE_PRESETS, logoSizeClasses, normalizeLogoSize } from '../../utils/siteLogoSize'
 
 const inputClass =
   'w-full rounded-lg border border-brand-neutral px-3 py-2 text-sm focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20'
 
-export default function SiteLogoField({ value, onChange }) {
+export default function SiteLogoField({ value, onChange, size = 'md', onSizeChange }) {
   const [uploading, setUploading] = useState(false)
   const [previewUrl, setPreviewUrl] = useState(null)
+  const logoSize = normalizeLogoSize(size)
 
   useEffect(() => {
     setPreviewUrl(null)
   }, [value])
 
   const previewSrc = previewUrl || resolveMediaUrl(value)
+  const previewClass = logoSizeClasses(logoSize, 'preview')
 
   const handleFile = async (e) => {
     const file = e.target.files?.[0]
@@ -42,7 +45,7 @@ export default function SiteLogoField({ value, onChange }) {
       <label className="block text-sm font-semibold text-brand-blue">Logo del sitio</label>
       <p className="mb-2 text-xs text-text-body/65">
         Se usa en el menú, pie de página, panel admin, login y favicon. Subí PNG/WebP con fondo transparente
-        recomendado; en pantalla se ajusta solo al tamaño del layout.
+        recomendado.
       </p>
       <input
         className={inputClass}
@@ -72,13 +75,30 @@ export default function SiteLogoField({ value, onChange }) {
           </button>
         ) : null}
       </div>
+
+      {onSizeChange ? (
+        <label className="mt-4 block">
+          <span className="text-sm font-semibold text-brand-blue">Tamaño del logo</span>
+          <p className="mb-1 text-xs text-text-body/60">
+            Aplica al menú, pie, login y panel. Igual que los tamaños del texto del menú: pequeño a muy grande.
+          </p>
+          <select
+            className={`${inputClass} mt-1 max-w-xs`}
+            value={logoSize}
+            onChange={(e) => onSizeChange(e.target.value)}
+          >
+            {LOGO_SIZE_PRESETS.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+
       {previewSrc ? (
         <div className="mt-4 flex items-center justify-start rounded-lg border border-brand-neutral/40 bg-white px-4 py-3">
-          <img
-            src={previewSrc}
-            alt="Vista previa del logo"
-            className="h-14 w-auto max-w-[240px] object-contain object-left sm:h-16"
-          />
+          <img src={previewSrc} alt="Vista previa del logo" className={`object-contain object-left ${previewClass}`} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-text-body/55">Sin vista previa. Subí un archivo o indicá una ruta pública.</p>

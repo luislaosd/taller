@@ -87,7 +87,12 @@ export default function AdminSectionPage() {
             <Field label="Subtítulo">
               <textarea className={inputClass} rows={3} value={form.subtitle || ''} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
             </Field>
-            <SiteLogoField value={form.logo || ''} onChange={(logo) => setForm({ ...form, logo })} />
+            <SiteLogoField
+              value={form.logo || ''}
+              onChange={(logo) => setForm({ ...form, logo })}
+              size={form.logoSize}
+              onSizeChange={(logoSize) => setForm({ ...form, logoSize })}
+            />
             <HeroImageField
               label="Imagen hero"
               hint="Fondo de la portada Home. URL, ruta /public o subir (con API)."
