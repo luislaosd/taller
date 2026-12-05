@@ -19,10 +19,29 @@ MENU_SIZE_IDS = {"sm", "md", "lg", "xl"}
 
 
 def normalize_navigation_modules(modules: list | None) -> list[dict]:
-    saved = {m["id"]: m for m in (modules or []) if isinstance(m, dict) and m.get("id")}
-    out = []
-    for defaults in DEFAULT_NAVIGATION_MODULES:
-        patch = saved.get(defaults["id"], {})
+    """Merge saved module data with defaults; order follows the saved list."""
+    defaults_by_id = {m["id"]: m for m in DEFAULT_NAVIGATION_MODULES}
+    default_order = [m["id"] for m in DEFAULT_NAVIGATION_MODULES]
+    incoming = [m for m in (modules or []) if isinstance(m, dict) and m.get("id") in defaults_by_id]
+
+    if not incoming:
+        return [dict(m) for m in DEFAULT_NAVIGATION_MODULES]
+
+    saved_by_id: dict[str, dict] = {}
+    order_ids: list[str] = []
+    for item in incoming:
+        mid = item["id"]
+        saved_by_id[mid] = item
+        if mid not in order_ids:
+            order_ids.append(mid)
+    for mid in default_order:
+        if mid not in order_ids:
+            order_ids.append(mid)
+
+    out: list[dict] = []
+    for mid in order_ids:
+        defaults = defaults_by_id[mid]
+        patch = saved_by_id.get(mid, {})
         label = str(patch.get("navLabel") or defaults["navLabel"]).strip() or defaults["navLabel"]
         out.append(
             {

@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Eye, EyeOff, Save } from 'lucide-react'
+import { ArrowDown, ArrowUp, Eye, EyeOff, GripVertical, Save } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { useSiteContent } from '../../context/SiteContentContext'
-import { DEFAULT_NAVIGATION_MODULES, normalizeNavigationModules } from '../../data/navigationModules'
+import {
+  DEFAULT_NAVIGATION_MODULES,
+  moveNavigationModule,
+  normalizeNavigationModules,
+} from '../../data/navigationModules'
 import {
   MENU_FONT_PRESETS,
   MENU_SIZE_PRESETS,
@@ -28,6 +32,10 @@ export default function AdminModulesPage() {
 
   const toggleVisible = (id) => {
     setModules((list) => list.map((m) => (m.id === id ? { ...m, visible: !m.visible } : m)))
+  }
+
+  const moveModule = (id, direction) => {
+    setModules((list) => moveNavigationModule(list, id, direction))
   }
 
   const handleSave = async (e) => {
@@ -63,15 +71,16 @@ export default function AdminModulesPage() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-bold text-brand-blue">Menú y módulos</h1>
       <p className="mt-1 text-sm text-text-body/70">
-        Texto del menú, visibilidad, tamaño y fuente del menú principal y pie. El contenido de cada página se edita en
-        Home, Descripción, etc.
+        Orden, texto, visibilidad, tamaño y fuente del <strong>menú superior</strong> (barra azul). El listado del pie
+        mantiene su estilo fijo. El contenido de cada página se edita en Home, Descripción, etc.
       </p>
 
       <form onSubmit={handleSave} className="mt-8 space-y-6">
         <section className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-brand-neutral/40">
           <h2 className="text-lg font-bold text-brand-blue">Tipografía del menú</h2>
           <p className="mt-1 text-xs text-text-body/65">
-            Fuentes gratuitas de Google Fonts. «Por defecto del sitio» usa la misma fuente que el resto de la web.
+            Solo afecta la barra de navegación superior y el menú móvil. Fuentes de Google Fonts; «Por defecto del sitio»
+            usa la misma fuente que el resto de la web.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="block">
@@ -108,10 +117,9 @@ export default function AdminModulesPage() {
             aria-hidden
           >
             <p className="text-xs text-white/60 mb-2">Vista previa</p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               {modules
                 .filter((m) => m.visible)
-                .slice(0, 4)
                 .map((m) => (
                   <span key={m.id} className="font-semibold text-white" style={previewStyle}>
                     {m.navLabel}
@@ -123,13 +131,45 @@ export default function AdminModulesPage() {
 
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-brand-blue">Módulos</h2>
-          {modules.map((mod) => {
+          <p className="text-xs text-text-body/65">
+            Usá las flechas para cambiar el orden en el menú (arriba = más a la izquierda). Ocultar un módulo no lo quita
+            de la lista; solo deja de mostrarse en la web.
+          </p>
+          {modules.map((mod, index) => {
             const defaults = DEFAULT_NAVIGATION_MODULES.find((d) => d.id === mod.id)
             return (
               <div
                 key={mod.id}
                 className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-neutral/40 sm:flex-row sm:items-center"
               >
+                <div className="flex shrink-0 items-center gap-1 sm:flex-col sm:pt-6">
+                  <GripVertical className="hidden h-5 w-5 text-text-body/35 sm:block" aria-hidden />
+                  <span className="min-w-[1.5rem] text-center text-xs font-bold text-text-body/45 sm:min-w-0">
+                    {index + 1}
+                  </span>
+                  <div className="flex gap-0.5">
+                    <button
+                      type="button"
+                      disabled={index === 0}
+                      onClick={() => moveModule(mod.id, -1)}
+                      className="rounded-lg border border-brand-neutral/50 p-2 text-brand-blue transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+                      aria-label={`Subir ${mod.navLabel}`}
+                      title="Mover arriba"
+                    >
+                      <ArrowUp size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={index === modules.length - 1}
+                      onClick={() => moveModule(mod.id, 1)}
+                      className="rounded-lg border border-brand-neutral/50 p-2 text-brand-blue transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+                      aria-label={`Bajar ${mod.navLabel}`}
+                      title="Mover abajo"
+                    >
+                      <ArrowDown size={16} />
+                    </button>
+                  </div>
+                </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase tracking-wide text-text-body/50">{defaults?.path}</p>
                   <label className="mt-1 block text-sm font-semibold text-brand-blue">Título en el menú</label>

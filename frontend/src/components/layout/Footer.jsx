@@ -2,13 +2,11 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import { useSiteContent } from '../../context/SiteContentContext'
 import { getVisibleNavModules } from '../../data/navigationModules'
-import { menuNavInlineStyle } from '../../data/menuTypography'
 import SiteLogo from './SiteLogo'
 
 export default function Footer() {
-  const { contact, navigationModules, menuTypography } = useSiteContent()
+  const { contact, navigationModules } = useSiteContent()
   const footerLinks = getVisibleNavModules(navigationModules)
-  const navTypeStyle = menuNavInlineStyle(menuTypography)
   const year = new Date().getFullYear()
 
   return (
@@ -28,7 +26,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {footerLinks.map((m) => (
               <li key={m.id}>
-                <Link to={m.path} className="hover:text-brand-orange transition" style={navTypeStyle}>
+                <Link to={m.path} className="text-sm hover:text-brand-orange transition">
                   {m.navLabel}
                 </Link>
               </li>

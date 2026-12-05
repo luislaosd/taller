@@ -18,13 +18,16 @@ import { normalizeNavigationModules } from '../data/navigationModules'
 import { normalizeMenuTypography } from '../data/menuTypography'
 import { contact as defaultContact } from '../data/mockContent'
 import { mergeSlugRedirectsOnChange } from '../utils/serviceSlugRedirects'
+import { writeSiteLogoCache } from '../utils/siteLogoCache'
 
 const SiteContentContext = createContext(null)
 
 function contentFromPublicApi(prev, data) {
+  const sections = mergeSectionsWithDefaults(data.sections)
+  writeSiteLogoCache(sections.home)
   return {
     ...prev,
-    sections: mergeSectionsWithDefaults(data.sections),
+    sections,
     contact: { ...defaultContact, ...data.contact },
     services: data.services,
     serviceSlugRedirects: data.serviceSlugRedirects || {},
@@ -81,6 +84,7 @@ export function SiteContentProvider({ children }) {
     }
     setContent((prev) => {
       const next = { ...prev, sections: { ...prev.sections, ...patch } }
+      if (patch.home) writeSiteLogoCache(next.sections.home)
       persistContent(next)
       return next
     })

@@ -1,5 +1,6 @@
 import { contact as defaultContact, sections as defaultSections, services as defaultServices } from './mockContent'
 import { normalizeServiceCategories } from './serviceCategories'
+import { readSiteLogoCache, writeSiteLogoCache } from '../utils/siteLogoCache'
 
 export function mergeSectionsWithDefaults(sections) {
   const base = defaultSections
@@ -32,12 +33,18 @@ const defaultState = () => ({
 
 function sectionsWithoutHeroImages(sections) {
   const merged = mergeSectionsWithDefaults(sections)
+  const logoCache = readSiteLogoCache()
   const out = {}
   for (const [key, val] of Object.entries(merged)) {
     if (key === 'serviceCategories' && Array.isArray(val)) {
       out[key] = val.map((c) => ({ ...c, heroImage: null }))
     } else if (val && typeof val === 'object' && !Array.isArray(val)) {
-      out[key] = { ...val, heroImage: null }
+      const next = { ...val, heroImage: null }
+      if (key === 'home') {
+        next.logo = logoCache?.logo ?? ''
+        if (logoCache?.logoSize) next.logoSize = logoCache.logoSize
+      }
+      out[key] = next
     } else {
       out[key] = val
     }
@@ -80,6 +87,7 @@ export function loadPersistedContent() {
 
 export function persistContent(state) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+  if (state?.sections?.home) writeSiteLogoCache(state.sections.home)
 }
 
 export function resetContentToDefaults() {
